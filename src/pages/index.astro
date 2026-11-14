@@ -2,11 +2,24 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { site, about } from '../data/site';
+import ClientLogos from '../components/ClientLogos.astro';
+import { site, about, otherClients } from '../data/site';
 
-const featured = (await getCollection('projects', ({ data }) => data.featured))
+const projects = await getCollection('projects');
+
+const featured = projects
+  .filter(({ data }) => data.featured)
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 3);
+
+const clients = [
+  ...new Set([
+    ...projects
+      .sort((a, b) => a.data.order - b.data.order)
+      .flatMap(({ data }) => (data.client ? [data.client] : [])),
+    ...otherClients.map(({ client }) => client),
+  ]),
+];
 ---
 
 <BaseLayout>
@@ -43,6 +56,8 @@ const featured = (await getCollection('projects', ({ data }) => data.featured))
       }
     </div>
   </section>
+
+  <ClientLogos clients={clients} />
 
   <section id="projects" class="section container">
     <div class="section-head">
