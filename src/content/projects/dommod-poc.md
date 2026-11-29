@@ -3,7 +3,7 @@ title: DOMMOD POC
 summary: A small app to capture chains of events
 role: Product Owner
 order: 1
-tags: [POC, FREE]
+tags: [FREE, DDD, Demo]
 link:
   label: Visit
   href: https://dommod-poc.vercel.app/
